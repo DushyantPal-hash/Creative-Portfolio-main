@@ -1,0 +1,159 @@
+/* =========================
+   JET TAKEOFF ANIMATION
+   ========================= */
+
+@keyframes jetTakeOff {
+    0% {
+        transform: translateY(0) scale(1) rotate(0deg);
+        filter: drop-shadow(0 0 2px rgba(255, 255, 255, .4));
+    }
+
+    15% {
+        transform: translateY(-5vh) scale(1.05) rotate(0deg);
+    }
+
+    35% {
+        transform: translateY(-20vh) scale(1.08) rotate(0deg);
+        filter: drop-shadow(0 0 12px rgba(255, 255, 180, .9));
+    }
+
+    65% {
+        transform: translateY(-70vh) scale(.95) rotate(0deg);
+        opacity: 1;
+    }
+
+    90% {
+        transform: translateY(-120vh) scale(.85) rotate(0deg);
+        opacity: .45;
+        filter: blur(1px);
+    }
+
+    100% {
+        transform: translateY(-150vh) scale(.8);
+        opacity: 0;
+    }
+}
+
+
+/* =========================
+   BASE JET ICON
+   ========================= */
+
+#jetTakeOff-arrow {
+    background: url('/images/jet.png') no-repeat center center;
+    width: 52px;
+    height: 105px;
+    position: fixed;
+    right: 50px;
+    bottom: 50px;
+    background-size: 64px;
+    z-index: 99;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .35s, transform .2s;
+}
+
+#jetTakeOff-arrow:hover {
+    animation: flyHorizontal 1s ease-in-out infinite;
+}
+
+@keyframes flyHorizontal {
+    0% {
+        transform: translateX(0) translateY(0);
+    }
+
+    50% {
+        transform: translateX(30px) translateY(-10px);
+    }
+
+    100% {
+        transform: translateX(0) translateY(0);
+    }
+}
+
+/* Visible only after scrolling */
+#jetTakeOff-arrow.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+
+/* =========================
+   ENGINE FLAME
+   ========================= */
+
+#jetTakeOff-arrow::before {
+    content: "";
+    position: absolute;
+    bottom: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 28px;
+    height: 95px;
+
+    background: url('/images/light.png') no-repeat top center;
+    background-size: 42px;
+
+    opacity: 0;
+    filter: drop-shadow(0 0 14px #f8f807);
+    pointer-events: none;
+    transition: opacity .2s;
+}
+
+
+/* =========================
+   CONTRAIL TRAIL
+   ========================= */
+
+#jetTakeOff-arrow::after {
+    content: "";
+    position: absolute;
+    bottom: -150px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 160px;
+
+    background: linear-gradient(to bottom,
+            rgba(255, 255, 255, .9),
+            rgba(255, 255, 255, .3),
+            transparent);
+
+    opacity: 0;
+    filter: blur(3px);
+    pointer-events: none;
+}
+
+
+/* =========================
+   TAKEOFF STATE
+   ========================= */
+
+#jetTakeOff-arrow.taking-off {
+    animation: jetTakeOff 1.4s cubic-bezier(.16, .6, .4, 1.1) forwards;
+    pointer-events: none;
+}
+
+#jetTakeOff-arrow.taking-off::before {
+    opacity: 1;
+    animation: engineFlicker .12s infinite alternate;
+}
+
+#jetTakeOff-arrow.taking-off::after {
+    opacity: .95;
+}
+
+
+/* =========================
+   ENGINE FLICKER
+   ========================= */
+
+@keyframes engineFlicker {
+    from {
+        filter: drop-shadow(0 0 6px #f8f807);
+    }
+
+    to {
+        filter: drop-shadow(0 0 18px white);
+    }
+}
